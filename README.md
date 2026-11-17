@@ -1,235 +1,192 @@
-# 🏘️ Idealista Bulk Property Scraper
+**[Idealista Scraper](https://apify.com/dz_omar/idealista-scraper?fpr=smcx63)** searches **Idealista Spain, Portugal and Italy with filters instead of URLs**. Type a place, choose buy or rent and tick the filters you need — price, size, bedrooms, bathrooms, features, energy rating, publication date and more — and get every matching listing as clean JSON, CSV or Excel.
 
-Extract high-quality real estate data from **multiple Idealista property listings** across **Spain**, **Portugal**, and **Italy** in a single run.
+It covers **all 10 Idealista property types** — homes, new homes, rooms in shared flats, offices, commercial premises, business transfers, garages, land, storage rooms and whole buildings — each with the filters Idealista itself offers for that type. Perfect for **real estate investors**, **agencies** and **market analysts** who want repeatable searches without copying URLs from the website.
 
-This actor is designed for bulk property data extraction, processing search result pages and individual property listings efficiently. Perfect for real estate analysts, investors, agencies, and developers who need to scrape dozens or hundreds of properties at once.
+## What does Idealista Scraper do?
 
----
+- **No URLs needed** — pick a country, a location and your filters in a simple form.
+- **140+ filter options** — everything the Idealista app offers: house types, bedrooms, bathrooms, condition, occupancy (vacant, tenanted, bare ownership…), floor, energy rating, 27 features, listing extras, publication date.
+- **Every property type** — including the ones most scrapers skip: rooms in shared flats (flatmates, smoking, pets, bed, couples…), offices (coworking, workstations), premises (business activity, deal type, position), business transfers, land types.
+- **Spain, Portugal and Italy** — country-specific filters included (Portuguese quintas and manor houses, Italian auctions, casali and garage types, sea views).
+- **Past the 2,500-listing cap** — large areas are split into districts and neighbourhoods automatically, so you can collect a whole city.
+- **12 sort orders** — newest, price, price per m², biggest price drop, size, floor.
+- **Smart filter handling** — a filter that doesn't exist for your property type is skipped and noted in the log; the run keeps going.
 
-## 🔎 What This Actor Does
+### What data can you extract from Idealista?
 
-This bulk scraper processes **Idealista search result pages** and extracts detailed information from each property listing, including:
+| Category | Fields |
+|---|---|
+| Listing | listing ID, URL, title, description, property type, operation, status, agency reference |
+| Price | price, price per m², price details and price drops |
+| Property | size, bedrooms, bathrooms, floor, exterior, lift, parking, features (pool, terrace, AC, garden, storage) |
+| Location | address, neighbourhood, district, town, province, country, latitude, longitude, location ID |
+| Media | main photo, photo count, photos and videos, floor plan, 3D tour, 360° photos |
+| Advertiser | agency or private name, phone number, advertiser type, agency logo |
+| Search | the filters that found each listing (`searchQuery`) and when it was scraped |
 
-* 📌 Title, description, and address
-* 💰 Price information
-* 📏 Area, number of rooms and bathrooms
-* 🖼️ Complete image galleries
-* 🏢 Agency details and contact information
-* 📍 GPS coordinates and maps
-* 🔧 Property features (terrace, elevator, AC, etc.)
-* ⚡ Energy performance ratings
-* 🏗️ Building characteristics
+### Why use Idealista Scraper on Apify?
 
-**Key Features:**
-- **Bulk Processing**: Handle multiple search URLs simultaneously
-- **Unlimited Extraction**: Bypass Idealista's 1,800-property pagination limit
-- **Resume Capability**: Automatically resumes from where it left off if interrupted
-- **Rate Limiting**: Built-in delays to respect server resources
-- **Error Handling**: Robust retry mechanisms for failed requests
+Running it on Apify gives you **API access**, **scheduling** (daily new listings, price-drop tracking), **monitoring** and **integrations** with Make, Zapier, n8n, Google Sheets and webhooks — no servers, no proxies to manage.
 
----
+## How to scrape Idealista with filters
 
-## 🛠️ How It Works
+1. Open [Idealista Scraper](https://apify.com/dz_omar/idealista-scraper?fpr=smcx63) in Apify Console.
+2. Choose the **Country**, **Buy or rent** and the **Property type**.
+3. Add one or more **Locations** — a town, district or province as written on Idealista (`Madrid`, `Chamberí, Madrid`, `Lisboa`, `Milano`).
+4. Set **Max listings per location** (start small: `50`) and open the sections you need: price and size, homes, rooms, offices, premises, land.
+5. Click **Start**, then download the results as JSON, CSV or Excel, or fetch them over the API.
 
-This actor uses the **[Idealista Property Scraper API](https://apify.com/dz_omar/idealista-scraper-api?fpr=smcx63)** internally to extract individual property data. While the API actor processes one property at a time, this bulk scraper:
+## How much does it cost to scrape Idealista?
 
-1. **Processes search URLs** containing multiple property listings
-2. **Navigates through properties** automatically using smart navigation
-3. **Calls the Idealista Property Scraper API** for detailed data extraction
-4. **Aggregates results** into a comprehensive dataset
+You pay per listing delivered plus a small fee per location searched. Listings are collected by the [Idealista Scraper API](https://apify.com/dz_omar/idealista-scraper-api?fpr=smcx63) search engine, which runs in your account and bills its standard search price; this Actor bills the location search.
 
-> 💡 **Cost Efficiency**: Instead of manually running the single-property scraper hundreds of times, this actor automates the entire workflow.
+| Event | Billed by | FREE | BRONZE | SILVER | GOLD |
+|---|---|---|---|---|---|
+| Listing delivered | Idealista Scraper API | $0.003 | $0.00055 | $0.0005 | $0.0005 |
+| Location searched | Idealista Scraper | $0.01 | $0.003 | $0.002 | $0.0015 |
+| Actor start | Idealista Scraper | $0.005 | $0.002 | $0.001 | $0.001 |
+| Search engine start (once per session) | Idealista Scraper API | $0.01 | $0.002 | $0.001 | $0.001 |
 
----
+- **1,000 listings from one location** cost about **$0.50** on SILVER or GOLD, **$0.56** on BRONZE and **$3.03** on FREE.
+- The location and Actor-start fees apply from **1 December 2026**; until then you pay only the search engine's listing price.
+- Locations with no matching listings, places that can't be found and rejected filters are not billed.
+- **Max cost per run** covers both parts: the Actor sizes each search so the listings and location fees together stay under your limit.
+- Test with **Max listings per location: 20** first.
 
-## 🌐 Supported Input URLs
+## Input and output examples
 
-You can use this actor with **Idealista search result URLs** such as:
-
-* `https://www.idealista.com/en/geo/venta-obranueva/andalucia/con-2-dormitorios,3-dormitorios,4-dormitorios/pagina-4?ordenado-por=precios-asc`
-* `https://www.idealista.pt/comprar-casas/porto/`
-* `https://www.idealista.it/vendita-case/roma/`
-
-The actor will automatically detect the first property on the page and navigate through subsequent listings.
-
----
-
-## ⚙️ Input Configuration
-
-```json
-{
-  "Url": [
-    "https://www.idealista.com/en/geo/venta-obranueva/andalucia/con-2-dormitorios,3-dormitorios,4-dormitorios/pagina-4?ordenado-por=precios-asc"
-  ],
-  "desiredResults": 50,
-  "proxyConfig": {
-    "useApifyProxy": true,
-    "apifyProxyGroups": ["RESIDENTIAL"]
-  }
-}
-```
-
-### Input Parameters
-
-| Parameter | Type | Description | Default |
-|-----------|------|-------------|---------|
-| `Url` | Array | List of Idealista search URLs to scrape | Required |
-| `desiredResults` | Integer | Maximum properties to scrape | 10 |
-| `proxyConfig` | Object | Proxy configuration (required) | RESIDENTIAL |
-
----
-
-## 📊 Sample Output
-
-Each property in your dataset will contain comprehensive information:
+### Input
 
 ```json
 {
-  "propertyCode": "34406643",
-  "thumbnail": "https://img4.idealista.pt/blur/480_360_mq/0/id.pro.pt.image.master/00/21/9e/292889917.webp",
-  "externalReference": "VCM14500",
-  "numPhotos": 37,
-  "price": 890000,
-  "priceInfo": {
-    "price": {
-      "amount": 890000,
-      "currencySuffix": "€"
-    }
-  },
-  "propertyType": "chalet",
-  "operation": "sale",
-  "size": 970,
-  ....
-  "sourceUrl": "https://www.idealista.pt/en/comprar-casas/viana-do-castelo-distrito/com-apartamentos,moradias/?ordem=precos-asc",
-  "scrapedAt": "2026-02-06T10:15:19.019Z"
+    "country": "es",
+    "operation": "sale",
+    "propertyType": "homes",
+    "locations": ["Madrid", "Chamberí, Madrid"],
+    "maxItems": 200,
+    "minPrice": 250000,
+    "maxPrice": 900000,
+    "bedrooms": ["2", "3"],
+    "features": ["lift", "terrace"],
+    "energyRating": ["high", "medium"],
+    "publishedWithin": "lastMonth",
+    "sortBy": "newest"
 }
 ```
 
----
+| Input | What it does |
+|---|---|
+| `locations: ["Madrid"]` | Idealista's best match (Madrid city) — the log shows which place was used |
+| `locations: ["0-EU-ES-28-07-001-079"]` | An Idealista location ID, used as is |
+| `propertyType: "bedrooms"` | Rooms in shared flats (always rent) with the flat-share filters |
+| `maxItems: 10000` | Large city: the search is split into smaller areas automatically |
 
-## 💰 Pricing Model - Monthly Subscription + Idealista Property Scraper API Costs
+### Output
 
-**🎯 Monthly Subscription: $15/month + Idealista Property Scraper API costs per property**
+One row per listing (plus a short notice row when a location has no results or can't be found):
 
-This actor operates with a **monthly rental subscription** plus charges for the internal **[Idealista Property Scraper API](https://apify.com/dz_omar/idealista-scraper-api?fpr=smcx63)** calls.
-
-### **Pricing Structure:**
-- **Monthly Rental**: $15/month (auto-renewing subscription)
-- **Idealista Property Scraper API Costs**: Variable pricing based on your Apify subscription tier
-- **one-day Free Trial**: Test the actor before committing to subscription
-
-### **Cost Formula:**
+```json
+{
+    "_source": "listing",
+    "propertyCode": "34994874",
+    "url": "https://www.idealista.pt/imovel/34994874/",
+    "price": 1490000,
+    "priceByArea": 9198,
+    "propertyType": "flat",
+    "operation": "sale",
+    "size": 162,
+    "rooms": 3,
+    "bathrooms": 4,
+    "floor": "3",
+    "hasLift": true,
+    "address": "T3 flat in Pinhais da Foz, Aldoar - Foz do Douro - Nevogilde",
+    "district": "Pinhais da Foz",
+    "province": "Porto",
+    "country": "pt",
+    "latitude": 41.14919,
+    "longitude": -8.6626158,
+    "numPhotos": 12,
+    "contactInfo": {
+        "commercialName": "Savills Portugal – Residencial",
+        "phone1": { "phoneNumberForMobileDialing": "+351220989794" },
+        "userType": "professional"
+    },
+    "features": { "hasSwimmingPool": false, "hasTerrace": false, "hasBoxRoom": true },
+    "searchQuery": {
+        "country": "pt",
+        "operation": "sale",
+        "propertyType": "homes",
+        "location": "Porto, Porto",
+        "locationId": "0-EU-PT-13-12"
+    },
+    "scrapedAt": "2026-11-17T19:21:49.044Z"
+}
 ```
-Monthly Total = $15 + (Number of Properties × API Cost per Property)
-```
-## 🚀 Use Cases
 
-* **🏢 Real Estate Agencies**: Bulk market analysis and competitor research
-* **📈 Property Investors**: Track market trends across multiple regions
-* **🔍 SEO & Content Teams**: Gather property data for content creation
-* **🤖 Developers**: Build automated property monitoring systems
-* **📊 Market Analysts**: Extract insights from large property datasets
-* **🏗️ Construction Companies**: Identify development opportunities
+## Other Actors you might need
 
----
+| Actor | What it adds |
+|---|---|
+| **[Idealista Scraper API](https://apify.com/dz_omar/idealista-scraper-api?fpr=smcx63)** | Already have Idealista search URLs, map areas or single listing links? Scrape them directly, with full property details and France. |
 
-## ⚡ Key Features
+## Frequently asked questions
 
-### **Unlimited Extraction Capability**
-- **Breaks Through Idealista's 60-Page Limit**: While Idealista typically limits users to 60 pages (≈1,800 properties) and shows the message *"Have you seen 1,800 homes and still can't find what you're looking for?"*, this actor can extract **ALL available properties**
-- **No Artificial Limits**: Extract thousands of properties from a single search URL
-- **Continuous Navigation**: Uses internal property navigation to bypass page limitations
-- **Only Limited by Your Subscription**: Extract properties with active subscription (API costs apply per property)
+### Can I still use Idealista search URLs?
 
-> 🚀 **Breakthrough Feature**: Most scrapers hit Idealista's 1,800-property wall, but this actor navigates property-by-property, completely bypassing pagination limits!
+This Actor works with filters only. For URLs — search pages, drawn map areas or single listings — use [Idealista Scraper API](https://apify.com/dz_omar/idealista-scraper-api?fpr=smcx63). An old saved input with URLs ends with a short notice explaining this instead of an error.
 
-### **Resume Capability**
-- Automatically saves progress during execution
-- Resumes from the last processed property if interrupted
-- Perfect for large-scale scraping operations
+### Which filters work for which property type?
 
-### **Smart Error Handling**
-- Exponential backoff for failed requests
-- Skips invalid properties automatically
-- Comprehensive logging for debugging
+The form groups filters by property type. If you tick something that Idealista doesn't offer for your choice (for example "Lift" for land, or "Bare ownership" for rentals), it is skipped and listed in the log — the rest of the search runs normally.
 
-### **Rate Limiting**
-- Configurable delays between requests
-- Respects server resources
-- Reduces risk of being blocked
+### How do I get more than 2,500 listings for a city?
 
-### **Multi-Domain Support**
-- Spain: `idealista.com`
-- Portugal: `idealista.pt`
-- Italy: `idealista.it`
+Set **Max listings per location** above 2,500. The Actor splits the location into districts and neighbourhoods, collects each one and removes duplicates.
 
----
+### Why does "Last 48 hours" sometimes mean 24 hours?
 
-### **Input Validation**
-- Only Idealista domains are accepted
-- URLs must be properly formatted search result pages
-- Invalid URLs are automatically skipped
+Idealista offers "last 48 hours" for sales but "last 24 hours" for rentals, rooms and business transfers. The Actor picks the right one for your search.
 
----
+### Why did my run return fewer listings than I asked for?
 
-## 🎯 Getting Started
 
-1. **Start Free Trial**: Activate the one-day free trial
-2. **Consider Apify Subscription**: Upgrade to Silver/Gold for 88% API cost savings
-3. **Test the Actor**: Run small extractions to verify functionality
-4. **Subscribe**: Convert to monthly subscription for unlimited access
-5. **Scale Up**: Extract thousands of properties with confidence
+| Situation | What you see | What to do |
+|---|---|---|
+| Fewer listings match than your limit | All matching listings, log says how many match | Widen the filters |
+| No listings match | A `no_results` notice row | Remove a filter or two |
+| Place not found | A `location_not_found` notice row | Write the town or province as on Idealista, or paste a location ID |
+| Your maximum cost per run was reached | The log says how many listings the limit allows | Raise the limit |
 
-### **Subscription Management**
-- **Auto-Renewal**: Monthly subscription automatically renews
-- **Cancel Anytime**: Cancel subscription in Apify Console
-- **Immediate Access**: Start extracting immediately after subscription
+### Do I need an Idealista account?
 
----
+No. The Actor collects public listings only — no login, no cookies.
 
-## 🤝 Support & Resources
+### Is it legal to scrape Idealista?
 
-## 📞 Support
+The Actor collects publicly available listing data. Make sure your use complies with Idealista's terms and with data-protection law (GDPR) for any personal data such as advertiser phone numbers. This is not legal advice.
 
-### Get Help
+### Can I use it in Make, Zapier, n8n or my own code?
 
-- 🌐 **Website**: [flowextractapi.com](https://flowextractapi.com)
-- 📧 **Email**: [flowextractapi@outlook.com](mailto:flowextractapi@outlook.com)
-- 🙋 **Apify Profile**: [FlowExtract API](https://apify.com/dz_omar?fpr=smcx63)
-- 💬 **GitHub Issues**: [FlowExtractAPI](https://github.com/FlowExtractAPI)
+Yes — through the Apify API, the JavaScript and Python clients, or the Make, Zapier and n8n integrations. Schedule it daily to track new listings and price drops.
 
-### Social Media
+## Support
 
-- 💼 **LinkedIn**: [flowextract-api](https://www.linkedin.com/in/flowextract-api/)
-- 🐦 **Twitter**: [@FlowExtractAPI](https://x.com/FlowExtractAPI)
-- 📱 **Facebook**: [flowextractapi](https://www.facebook.com/flowextractapi)
+- 🌐 **Website:** [flowextractapi.com](https://flowextractapi.com)
+- 📧 **Email:** [flowextractapi@outlook.com](mailto:flowextractapi@outlook.com)
+- 💬 **GitHub:** [FlowExtractAPI](https://github.com/FlowExtractAPI)
+- 💼 **LinkedIn:** [flowextract-api](https://www.linkedin.com/in/flowextract-api/)
+- 🐦 **X (Twitter):** [@FlowExtractAPI](https://x.com/FlowExtractAPI)
+- 📱 **Facebook:** [flowextractapi](https://www.facebook.com/flowextractapi)
+- 🎵 **TikTok:** [@flowextractapi](https://www.tiktok.com/@flowextractapi)
 
-## 🌟 Related Actors by FlowExtract API
+## Legal & compliance
 
-### 🎬 Video & Media
-- **[YouTube Transcript Extractor](https://apify.com/dz_omar/youtube-transcript-metadata-extractor?fpr=smcx63)** - Extract transcripts with timestamps
-- **[YouTube Scraper Pro](https://apify.com/dz_omar/Youtube-Scraper-Pro?fpr=smcx63)** - Complete channel and playlist extraction
-- **[Zoom Scraper](https://apify.com/dz_omar/zoom-scraper?fpr=smcx63)** - Download recordings and transcripts
-- **[Loom Scraper](https://apify.com/dz_omar/loom-video-scraper?fpr=smcx63)** - Loom video and transcript extraction
-
-### 🏠 Real Estate
-- **[Idealista Scraper API](https://apify.com/dz_omar/idealista-scraper-api?fpr=smcx63)** - Spanish property data with API
-- **[Idealista Scraper](https://apify.com/dz_omar/idealista-scraper?fpr=smcx63)** - Real estate listings extractor
-
-### 🛠️ Developer Tools
-- **[Screenshot](https://apify.com/dz_omar/screenshot?fpr=smcx63)** - Fast webpage screenshots
-- **[Ultimate Screenshot](https://apify.com/dz_omar/ultimate-screenshot?fpr=smcx63)** - Advanced screenshot tool
-- **[Network Security Scanner](https://apify.com/dz_omar/network-security-scanner?fpr=smcx63)** - Security vulnerability scanner
-
-### 📱 Social Media
-- **[Facebook Ads Scraper Pro](https://apify.com/dz_omar/facebook-ads-scraper-pro?fpr=smcx63)** - Extract Facebook ads data
+- **Public data only** — processes publicly available data.
+- **Rate limiting** — respects source-service limits and terms of use.
+- **Data protection** — no storage of personal information or unauthorized data collection.
+- **Commercial use** — suitable for business intelligence and research.
+- No affiliation with or endorsement by Idealista is implied.
 
 ---
 
-### **⚖️ Legal & Compliance**
-- **Public Data Access**: Only processes publicly available Facebook Ad Library data
-- **Rate Limiting**: Respects Facebook's service limits and terms of use
-- **Data Protection**: No storage of personal information or unauthorized data collection
-- **Commercial Use**: Suitable for business intelligence and research applications
-
----
+*Idealista Scraper — by FlowExtract API. Turn any website into structured data.*
